@@ -124,24 +124,31 @@
   }
   var ci = '<span class="ci">' + I.check + "CI passing</span>";
   var feat = D.projects.filter(function (p) { return p.featured; })[0];
-  var rest = D.projects.filter(function (p) { return !p.featured; });
+  var ml = D.projects.filter(function (p) { return p.group === "ml"; });
+  var rest = D.projects.filter(function (p) { return !p.featured && p.group !== "ml"; });
+
+  function wide(p) {
+    return '<article class="card project-featured reveal">' +
+      '<div class="pf-media">' + frame(p) + "</div>" +
+      '<div class="pf-body">' +
+        '<p class="pf-kicker"><span class="badge badge-gold">' + esc(p.badge || "Featured") + "</span>" + esc(p.kicker) + "</p>" +
+        "<h3>" + esc(p.name) + "</h3>" +
+        '<p class="pf-desc">' + esc(p.description) + "</p>" +
+        '<ol class="stages' + (p.stages.length === 4 ? " stages-2" : "") + '" aria-label="' + esc(p.stagesLabel || "Medallion layers") + '">' + p.stages.map(function (s) {
+          return '<li class="stage-chip stage-' + (s.tone || s.name.toLowerCase()) + '"><span class="stage-name">' + esc(s.name) + '</span><span class="stage-note">' + esc(s.note) + "</span></li>";
+        }).join("") + "</ol>" +
+        '<ul class="pf-points">' + p.points.map(function (t) { return "<li>" + I.check + "<span>" + esc(t) + "</span></li>"; }).join("") + "</ul>" +
+        chips(p.tags) +
+        '<div class="card-foot">' + actions(p) + ci + "</div>" +
+      "</div>" +
+    "</article>";
+  }
 
   $("projects-body").innerHTML =
     '<div class="proj-group"><h3 class="group-title reveal"><span class="group-icon">' + I.pipeline + "</span>Data engineering</h3>" +
-    '<article class="card project-featured reveal">' +
-      '<div class="pf-media">' + frame(feat) + "</div>" +
-      '<div class="pf-body">' +
-        '<p class="pf-kicker"><span class="badge badge-gold">Featured</span>' + esc(feat.kicker) + "</p>" +
-        "<h3>" + esc(feat.name) + "</h3>" +
-        '<p class="pf-desc">' + esc(feat.description) + "</p>" +
-        '<ol class="stages" aria-label="Medallion layers">' + feat.stages.map(function (s) {
-          return '<li class="stage-chip stage-' + s.name.toLowerCase() + '"><span class="stage-name">' + esc(s.name) + '</span><span class="stage-note">' + esc(s.note) + "</span></li>";
-        }).join("") + "</ol>" +
-        '<ul class="pf-points">' + feat.points.map(function (t) { return "<li>" + I.check + "<span>" + esc(t) + "</span></li>"; }).join("") + "</ul>" +
-        chips(feat.tags) +
-        '<div class="card-foot">' + actions(feat) + ci + "</div>" +
-      "</div>" +
-    "</article></div>" +
+    wide(feat) + "</div>" +
+    (ml.length ? '<div class="proj-group"><h3 class="group-title reveal"><span class="group-icon">' + I.chart + "</span>Machine learning</h3>" +
+      ml.map(wide).join("") + "</div>" : "") +
     '<div class="proj-group"><h3 class="group-title reveal"><span class="group-icon">' + I.code + "</span>Full-stack &amp; automation</h3>" +
     '<div class="proj-grid">' + rest.map(function (p) {
       return '<article class="card project reveal">' + frame(p) +
@@ -169,6 +176,7 @@
       '<div class="pub-links">' +
         ext(p.xplore, "<span>Read on IEEE Xplore</span>" + I.external, "btn btn-small btn-primary") +
         ext("https://doi.org/" + p.doi, '<span class="mono">DOI ' + esc(p.doi) + "</span>", "doi", "DOI " + p.doi) +
+        (p.code ? ext(p.code, I.github + "<span>Code &amp; live demo</span>", "link-code", "Code for " + p.abbr + " paper on GitHub") : "") +
       "</div></article>";
   }).join("");
 

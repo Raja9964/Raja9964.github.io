@@ -127,6 +127,31 @@ window.SITE_DATA = {
       image: { src: "assets/img/projects/lendlake.webp", width: 1200, height: 900, alt: "LendLake Streamlit dashboard with loan KPIs, monthly disbursement and DPD distribution charts" }
     },
     {
+      name: "VitalScan",
+      group: "ml",
+      badge: "IEEE paper",
+      kicker: "Multi-disease screening",
+      description:
+        "Code for our IEEE ICISC 2025 paper: screening models for heart, kidney, retinal and lung disease, exported to ONNX and running entirely in the browser.",
+      stagesLabel: "Disease models",
+      stages: [
+        { name: "Kidney", note: "Logistic Regression · 24 lab features", tone: "ml" },
+        { name: "Heart", note: "Logistic Regression · 13 clinical features", tone: "ml" },
+        { name: "Pneumonia", note: "MobileNetV2 transfer learning · chest X-ray", tone: "ml" },
+        { name: "Retinopathy", note: "Logistic Regression · 19 image features", tone: "ml" }
+      ],
+      points: [
+        "98.75% kidney and 86.9% heart test accuracy",
+        "5 classifiers compared with 5-fold cross-validation",
+        "ONNX output matches scikit-learn and Keras on every test row",
+        "Flask app and in-browser demo with onnxruntime-web"
+      ],
+      tags: ["Python", "scikit-learn", "TensorFlow", "ONNX", "Flask"],
+      url: "https://github.com/Raja9964/VitalScan",
+      demo: "https://raja9964.github.io/VitalScan/",
+      image: { src: "assets/img/projects/vitalscan.webp", width: 1200, height: 750, alt: "VitalScan demo with heart, kidney and retinopathy predictions and chest X-ray samples" }
+    },
+    {
       name: "TaskWeave",
       group: "app",
       kicker: "Task dependency manager",
@@ -213,7 +238,8 @@ window.SITE_DATA = {
         { label: "Retinopathy", value: "85.54%", model: "Random Forest" }
       ],
       xplore: "https://ieeexplore.ieee.org/document/11188016",
-      doi: "10.1109/ICISC65841.2025.11188016"
+      doi: "10.1109/ICISC65841.2025.11188016",
+      code: "https://github.com/Raja9964/VitalScan"
     }
   ],
 
